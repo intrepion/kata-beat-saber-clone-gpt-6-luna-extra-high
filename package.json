@@ -1,0 +1,13 @@
+{
+  "name": "neon-cut",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-game.mjs",
+    "check:generated": "node scripts/build-game.mjs --check",
+    "check:types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

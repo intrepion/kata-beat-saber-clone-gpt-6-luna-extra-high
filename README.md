@@ -27,3 +27,15 @@ The music and block arrivals share a 90 BPM clock. A bright green outline marks 
 ## Arcade metadata
 
 See [docs/arcade-metadata.md](docs/arcade-metadata.md) for the game-owned manifest and screenshot provenance.
+
+## Development
+
+The game logic is authored in `src/game.ts`. With Node.js and npm:
+
+```sh
+npm ci
+npm run build
+npm run check:generated
+```
+
+The build type-checks the game and embeds the emitted classic script into the marked section of `index.html`. Commit both files when changing the game. Edit the surrounding HTML/CSS directly, not the generated script. The committed page is standalone: GitHub Pages and opening `index.html` directly do not require npm or a build step.
