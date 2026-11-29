@@ -2,7 +2,7 @@
 
 ## Play online
 
-[Play NEON CUT](https://intrepion.github.io/kata-beat-saber-clone-gpt-6-luna-extra-high/) — free, playable in your browser.
+[Play NEON CUT](https://intrepion.github.io/kata-beat-saber-clone-gpt-6-luna-extra-high/) â€” free, playable in your browser.
 
 A self-contained, browser-playable mouse rhythm game. Follow the original synthesized synthwave loop and hover, click, or drag over a block as it reaches the glowing beat ring. Blocks only pop inside a small timing window around the beat; they cannot be cleared early.
 
@@ -39,3 +39,16 @@ npm run check:generated
 ```
 
 The build type-checks the game and embeds the emitted classic script into the marked section of `index.html`. Commit both files when changing the game. Edit the surrounding HTML/CSS directly, not the generated script. The committed page is standalone: GitHub Pages and opening `index.html` directly do not require npm or a build step.
+
+### Browser coverage (report only)
+
+From a checkout with the pinned npm development dependencies installed:
+
+```sh
+npx playwright install --only-shell chromium
+npm run coverage
+```
+
+If a compatible Chromium headless shell is already staged, set `NEON_CUT_CHROMIUM` to its executable path instead of installing it. The test needs no internet access. It serves a temporary instrumented version of the standalone page over loopback and checks early, on-time and late hits, pause and resume, mute and unmute, score persistence, replay and restart, touch release and cancellation, viewport resizing, and completing a run when browser storage is denied. It verifies that the shipped HTML matches the strict TypeScript build before instrumenting the original source, and never modifies the shipped page.
+
+The JSON report uses Istanbul's standard TypeScript-source line, statement, function, and branch metrics. Lines are unique statement-start lines, not every physical line of text; branch coverage counts Istanbul's instrumented alternatives (including conditional arms and short-circuit operand evaluation), not all possible condition combinations. The only counted file is `src/game.ts`. There are no coverage thresholds.
