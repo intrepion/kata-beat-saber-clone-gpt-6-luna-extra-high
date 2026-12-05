@@ -26,3 +26,10 @@ jobs:
           trap 'kill "$server_pid"' EXIT
           sleep 1
           NODE_PATH="$RUNNER_TEMP/arcade-ci/node_modules" node .github/scripts/verify-game.cjs
+      - name: Report authored coverage (non-blocking)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          export NEON_CUT_CHROMIUM="$(node -p 'require(process.env.RUNNER_TEMP+"/arcade-ci/node_modules/playwright").chromium.executablePath()')"
+          node .github/coverage/report.mjs
