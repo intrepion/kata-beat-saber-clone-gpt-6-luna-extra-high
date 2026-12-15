@@ -18,11 +18,18 @@ try {
   const marker = 'const summary = covered.toSummary().toJSON();';
   assert.equal(template.split(marker).length,2,'expected one authored coverage reporting point');
   const combined = template.replace(marker, `
-const {runAccessibleCoverage} = await import('./accessible-run.mjs');
+const {runAccessibleCoverage, runLifecycleEdges} = await import('./accessible-run.mjs');
 const additional = await runAccessibleCoverage(html.slice(0, insertAt) + compiled.outputText + html.slice(end));
 assert.deepEqual(Object.keys(additional), [filename]);
 for (const kind of ['statementMap','fnMap','branchMap']) assert.deepEqual(additional[filename][kind], layout[kind]);
 covered.merge(additional[filename]);
+const edgeReports = await runLifecycleEdges(html.slice(0, insertAt) + compiled.outputText + html.slice(end));
+assert.equal(edgeReports.length, 4);
+for (const edge of edgeReports) {
+  assert.deepEqual(Object.keys(edge), [filename]);
+  for (const kind of ['statementMap','fnMap','branchMap']) assert.deepEqual(edge[filename][kind], layout[kind]);
+  covered.merge(edge[filename]);
+}
 ` + marker);
   const report = join(suite,'scripts','combined-report.mjs');
   writeFileSync(report,combined);
